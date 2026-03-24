@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEE Main 2026 - Gravitation - Jitu Sir</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+:root{--nta-bg:#f0f2f5;--nta-header:#1a3a6b;--nta-white:#ffffff;--nta-border:#c8ccd0;--nta-green:#00a652;--nta-red:#e83030;--nta-purple:#7b2fbe;--nta-orange:#f57c00;--nta-lightblue:#e8eef8;--nta-text:#1a1a1a;--nta-muted:#555;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Open Sans',sans-serif;background:var(--nta-bg);color:var(--nta-text);min-height:100vh;font-size:14px;}
+#register{display:flex;flex-direction:column;align-items:center;min-height:100vh;background:var(--nta-bg);}
+.nta-reg-header{width:100%;background:var(--nta-header);padding:10px 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #f57c00;}
+.nta-reg-header .logo-text{color:#fff;font-weight:700;font-size:1.1rem;}
+.nta-reg-header .logo-sub{color:#adc6f5;font-size:.72rem;margin-top:2px;}
+.nta-reg-header .nta-logo-right{background:#fff;border-radius:4px;padding:4px 10px;font-weight:700;font-size:.8rem;color:var(--nta-header);}
+.nta-reg-body{display:flex;flex-direction:column;align-items:center;padding:28px 20px;gap:16px;width:100%;max-width:680px;}
+.nta-exam-title{background:var(--nta-white);border:1px solid var(--nta-border);border-top:4px solid var(--nta-header);border-radius:4px;padding:20px 28px;width:100%;text-align:center;}
+.nta-exam-title h1{font-size:1.3rem;font-weight:700;color:var(--nta-header);margin-bottom:5px;}
+.nta-exam-title .subtitle{font-size:.8rem;color:var(--nta-muted);}
+.nta-info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;}
+.nta-info-box{background:var(--nta-white);border:1px solid var(--nta-border);border-radius:4px;padding:12px 10px;text-align:center;}
+.nta-info-box .nv{font-size:1.5rem;font-weight:700;color:var(--nta-header);}
+.nta-info-box .nl{font-size:.66rem;color:var(--nta-muted);margin-top:3px;text-transform:uppercase;letter-spacing:.05em;}
+.nta-marking-table{width:100%;background:var(--nta-white);border:1px solid var(--nta-border);border-radius:4px;overflow:hidden;}
+.nta-marking-table table{width:100%;border-collapse:collapse;font-size:.82rem;}
+.nta-marking-table th{background:var(--nta-header);color:#fff;padding:8px 14px;text-align:left;font-weight:600;}
+.nta-marking-table td{padding:8px 14px;border-bottom:1px solid #eee;}
+.nta-marking-table tr:last-child td{border-bottom:none;}
+.mark-pos{color:var(--nta-green);font-weight:700;}.mark-neg{color:var(--nta-red);font-weight:700;}.mark-zero{color:var(--nta-muted);font-weight:700;}
+.nta-topics-box{background:var(--nta-white);border:1px solid var(--nta-border);border-radius:4px;padding:14px 18px;width:100%;}
+.nta-topics-box h3{font-size:.78rem;font-weight:700;color:var(--nta-header);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;}
+.nta-topics-wrap{display:flex;flex-wrap:wrap;gap:6px;}
+.nta-topic-chip{background:var(--nta-lightblue);border:1px solid #b8cce8;border-radius:3px;padding:4px 10px;font-size:.75rem;color:var(--nta-header);font-weight:500;}
+.nta-reg-card{background:var(--nta-white);border:1px solid var(--nta-border);border-top:4px solid var(--nta-green);border-radius:4px;padding:22px 26px;width:100%;}
+.nta-reg-card h3{font-size:.88rem;font-weight:700;color:var(--nta-header);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;text-align:center;}
+.nta-field{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;}
+.nta-field label{font-size:.78rem;font-weight:600;color:var(--nta-text);}
+.nta-field input{background:#fff;border:1px solid #999;color:var(--nta-text);padding:9px 12px;border-radius:3px;font-family:'Open Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .15s;width:100%;}
+.nta-field input:focus{border-color:var(--nta-header);}
+.reg-err{background:#fff3f3;border:1px solid #f5c6c6;border-radius:3px;padding:7px 11px;font-size:.75rem;color:var(--nta-red);margin-bottom:10px;display:none;}
+.nta-start-btn{width:100%;background:var(--nta-header);color:#fff;border:none;padding:12px;border-radius:3px;font-family:'Open Sans',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:background .15s;}
+.nta-start-btn:hover{background:#122d5a;}
+#quiz{display:none;flex-direction:column;min-height:100vh;background:var(--nta-bg);}
+.nta-topbar{background:var(--nta-header);border-bottom:3px solid #f57c00;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:50;}
+.nta-topbar .brand .b1{font-weight:700;font-size:.95rem;color:#fff;}
+.nta-topbar .brand .b2{font-size:.68rem;color:#adc6f5;}
+.nta-topbar .stu-name{font-size:.78rem;color:#fff;font-weight:600;}
+.nta-topbar .stu-batch{font-size:.72rem;color:#adc6f5;}
+.nta-toolbar2{background:#e8eef8;border-bottom:1px solid var(--nta-border);display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex-wrap:wrap;}
+.nta-section-tab{padding:10px 20px;font-size:.8rem;font-weight:600;color:var(--nta-header);border-bottom:3px solid var(--nta-header);background:#fff;border-right:1px solid var(--nta-border);}
+.nta-toolbar2-right{display:flex;align-items:center;gap:16px;padding:6px 0;}
+.att-info{font-size:.75rem;color:var(--nta-muted);font-weight:600;}
+.att-info span{color:var(--nta-header);font-weight:700;}
+.nta-timer-box{display:flex;align-items:center;gap:8px;}
+.nta-timer-label{font-size:.75rem;color:var(--nta-muted);font-weight:600;}
+.nta-timer{font-family:'Roboto',monospace;font-size:1.1rem;font-weight:700;color:var(--nta-header);background:#fff;border:2px solid var(--nta-header);border-radius:3px;padding:4px 14px;min-width:90px;text-align:center;}
+.nta-timer.warn{color:var(--nta-orange);border-color:var(--nta-orange);}
+.nta-timer.danger{color:var(--nta-red);border-color:var(--nta-red);animation:blink .8s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.nta-quiz-body{display:flex;flex:1;}
+.nta-qpanel{flex:1;background:var(--nta-white);border-right:1px solid var(--nta-border);display:flex;flex-direction:column;overflow-y:auto;}
+.nta-qheader{background:var(--nta-lightblue);border-bottom:1px solid var(--nta-border);padding:10px 18px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.nta-qnum-badge{background:var(--nta-header);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:2px;letter-spacing:.04em;}
+.nta-qtopic-badge{background:#fff;border:1px solid #b8cce8;color:var(--nta-header);font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:2px;}
+.nta-level-badge{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:2px;border:1px solid;}
+.nta-level-badge.easy-t{background:#e8f8ef;color:#007a3d;border-color:#7dcca4;}
+.nta-level-badge.mod-t{background:#fff8e1;color:#e65100;border-color:#ffb74d;}
+.nta-level-badge.hard-t{background:#fdecea;color:#c62828;border-color:#ef9a9a;}
+.nta-marks-info{font-size:.72rem;color:var(--nta-muted);margin-left:auto;}
+.nta-marks-info .pos{color:var(--nta-green);font-weight:700;}
+.nta-marks-info .neg{color:var(--nta-red);font-weight:700;}
+.nta-qbody{padding:20px 24px;flex:1;}
+.nta-qtext{font-size:.95rem;line-height:1.85;color:var(--nta-text);margin-bottom:22px;font-weight:500;}
+.nta-opts{display:flex;flex-direction:column;gap:0;}
+.nta-opt{display:flex;align-items:stretch;border:1px solid var(--nta-border);border-top:none;cursor:pointer;background:#fff;transition:background .1s;width:100%;text-align:left;}
+.nta-opt:first-child{border-top:1px solid var(--nta-border);border-radius:3px 3px 0 0;}
+.nta-opt:last-child{border-radius:0 0 3px 3px;}
+.nta-opt:hover{background:#f0f5ff;}
+.nta-opt.sel{background:#e0ebff;border-color:var(--nta-header);}
+.nta-opt-label{background:#e8eef8;color:var(--nta-header);font-weight:700;font-size:.82rem;padding:12px 14px;min-width:42px;text-align:center;border-right:1px solid var(--nta-border);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.nta-opt.sel .nta-opt-label{background:var(--nta-header);color:#fff;border-right-color:var(--nta-header);}
+.nta-opt-text{padding:11px 14px;font-size:.88rem;color:var(--nta-text);line-height:1.55;display:flex;align-items:center;}
+.nta-action-bar{background:#e8eef8;border-top:1px solid var(--nta-border);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.nta-btn{font-family:'Open Sans',sans-serif;font-size:.8rem;font-weight:600;padding:8px 18px;border-radius:3px;cursor:pointer;border:1px solid;transition:all .12s;letter-spacing:.02em;}
+.nta-btn.blue{background:var(--nta-header);color:#fff;border-color:var(--nta-header);}
+.nta-btn.blue:hover{background:#122d5a;}
+.nta-btn.grey{background:#fff;color:var(--nta-text);border-color:#999;}
+.nta-btn.grey:hover{background:#f0f0f0;}
+.nta-btn.red{background:var(--nta-red);color:#fff;border-color:var(--nta-red);}
+.nta-btn.red:hover{background:#c62828;}
+.nta-btn.purple{background:var(--nta-purple);color:#fff;border-color:var(--nta-purple);}
+.nta-btn:disabled{opacity:.35;cursor:not-allowed;}
+.nta-btn-group{display:flex;gap:8px;flex-wrap:wrap;}
+.nta-sidebar{width:260px;background:var(--nta-white);border-left:1px solid var(--nta-border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
+.nta-sidebar-header{background:var(--nta-header);color:#fff;padding:10px 14px;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+.nta-attempts-summary{padding:10px 14px;border-bottom:1px solid var(--nta-border);display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.nta-att-box{text-align:center;padding:5px;}
+.nta-att-num{font-size:1.1rem;font-weight:700;}
+.nta-att-lbl{font-size:.6rem;color:var(--nta-muted);text-transform:uppercase;}
+.nta-legend{padding:10px 14px;border-bottom:1px solid var(--nta-border);display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.nta-leg-item{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--nta-text);}
+.nta-leg-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;flex-shrink:0;color:#fff;}
+.nta-leg-dot.answered{background:var(--nta-green);}
+.nta-leg-dot.notanswered{background:var(--nta-red);}
+.nta-leg-dot.notvisited{background:#dce0e6;color:#555;border:1px solid #bbb;}
+.nta-palette-title{padding:8px 14px;font-size:.75rem;font-weight:700;color:var(--nta-header);border-bottom:1px solid var(--nta-border);background:#f5f7fa;}
+.nta-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px 14px;flex:1;}
+.nta-pdot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;cursor:pointer;transition:transform .1s;color:#555;background:#dce0e6;border:1px solid #bbb;}
+.nta-pdot:hover{transform:scale(1.1);}
+.nta-pdot.visited{background:var(--nta-red);color:#fff;border:none;}
+.nta-pdot.answered{background:var(--nta-green);color:#fff;border:none;}
+.nta-pdot.cur{outline:3px solid var(--nta-orange);outline-offset:2px;}
+.nta-sidebar-footer{padding:10px 14px;border-top:1px solid var(--nta-border);background:#f5f7fa;}
+.nta-submit-btn{width:100%;background:var(--nta-header);color:#fff;border:none;padding:11px;border-radius:3px;font-family:'Open Sans',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;letter-spacing:.04em;transition:background .15s;}
+.nta-submit-btn:hover{background:#122d5a;}
+#result{display:none;flex-direction:column;align-items:center;min-height:100vh;background:var(--nta-bg);}
+.nta-result-header{width:100%;background:var(--nta-header);border-bottom:3px solid #f57c00;padding:12px 24px;color:#fff;text-align:center;}
+.nta-result-header h2{font-size:1.1rem;font-weight:700;}
+.nta-result-header .sub{font-size:.75rem;color:#adc6f5;margin-top:3px;}
+.nta-result-body{display:flex;flex-direction:column;align-items:center;padding:22px 16px 60px;gap:16px;width:100%;max-width:900px;}
+.top-section{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%;}
+.nta-scorecard{background:#fff;border:1px solid var(--nta-border);border-top:4px solid var(--nta-header);border-radius:4px;padding:22px 30px;text-align:center;min-width:190px;}
+.nta-score-num{font-size:4rem;font-weight:700;color:var(--nta-header);line-height:1;}
+.nta-score-denom{font-size:.8rem;color:var(--nta-muted);margin-top:4px;}
+.nta-score-pct{font-size:1rem;font-weight:700;color:var(--nta-header);margin-top:7px;}
+.nta-fb-card{background:#fff;border:1px solid var(--nta-border);border-radius:4px;padding:18px 22px;flex:1;min-width:230px;max-width:420px;}
+.nta-fb-grade{font-size:1.05rem;font-weight:700;margin-bottom:7px;}
+.nta-fb-msg{font-size:.82rem;color:var(--nta-muted);line-height:1.65;}
+.nta-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;}
+.nta-stat-box{background:#fff;border:1px solid var(--nta-border);border-radius:4px;padding:12px 10px;text-align:center;}
+.nta-stat-num{font-size:1.5rem;font-weight:700;}
+.nta-stat-lbl{font-size:.65rem;color:var(--nta-muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em;}
+.nta-analytics-wrap{width:100%;display:flex;flex-direction:column;gap:14px;}
+.nta-ana-card{background:#fff;border:1px solid var(--nta-border);border-radius:4px;overflow:hidden;}
+.nta-ana-head{background:var(--nta-header);color:#fff;padding:10px 16px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.nta-ana-sub{background:var(--nta-lightblue);padding:6px 16px;font-size:.72rem;color:var(--nta-muted);border-bottom:1px solid var(--nta-border);}
+.nta-ana-body{padding:14px 16px;}
+.ts-card{background:#f5f7fa;border:1px solid var(--nta-border);border-radius:3px;padding:9px 13px;flex:1;min-width:90px;text-align:center;}
+.ts-val{font-size:1.05rem;font-weight:700;}
+.ts-lbl{font-size:.58rem;color:var(--nta-muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+.time-summary-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.time-table{width:100%;border-collapse:collapse;font-size:.78rem;}
+.time-table th{background:var(--nta-lightblue);font-weight:700;padding:7px 9px;text-align:left;border:1px solid var(--nta-border);color:var(--nta-header);font-size:.72rem;text-transform:uppercase;}
+.time-table td{padding:7px 9px;border:1px solid #e8e8e8;vertical-align:middle;}
+.time-table tr:nth-child(even) td{background:#fafafa;}
+.t-status{font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:2px;display:inline-block;}
+.t-status.fast{background:#fdecea;color:var(--nta-red);}
+.t-status.slow{background:#fff8e1;color:var(--nta-orange);}
+.t-status.ok{background:#e8f8ef;color:var(--nta-green);}
+.t-ans{font-size:.65rem;font-weight:700;padding:2px 6px;border-radius:2px;display:inline-block;}
+.t-ans.c{background:#e8f8ef;color:var(--nta-green);}
+.t-ans.w{background:#fdecea;color:var(--nta-red);}
+.t-ans.s{background:#f0f0f0;color:var(--nta-muted);}
+.time-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--nta-border);}
+.tleg{display:flex;align-items:center;gap:5px;font-size:.68rem;color:var(--nta-muted);}
+.tleg-dot{width:8px;height:8px;border-radius:2px;}
+.topic-grid{display:flex;flex-direction:column;gap:8px;}
+.tcard{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#fafafa;border:1px solid var(--nta-border);border-radius:3px;flex-wrap:wrap;}
+.tcard-name{font-weight:700;font-size:.78rem;min-width:170px;color:var(--nta-text);}
+.tcard-qs{font-size:.65rem;color:var(--nta-muted);font-weight:400;}
+.tcard-bars{flex:1;min-width:160px;display:flex;flex-direction:column;gap:3px;}
+.bar-row{display:flex;align-items:center;gap:6px;font-size:.65rem;color:var(--nta-muted);}
+.bar-lbl{min-width:45px;}
+.bar-track{flex:1;height:5px;background:#ddd;border-radius:2px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:2px;}
+.bar-fill.c{background:var(--nta-green);}.bar-fill.w{background:var(--nta-red);}.bar-fill.s{background:#bbb;}
+.tcard-badge{font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:2px;min-width:55px;text-align:center;border:1px solid;}
+.tcard-badge.strong{background:#e8f8ef;color:var(--nta-green);border-color:#7dcca4;}
+.tcard-badge.revise{background:#fff8e1;color:var(--nta-orange);border-color:#ffb74d;}
+.tcard-badge.urgent{background:#fdecea;color:var(--nta-red);border-color:#ef9a9a;}
+.tcard-badge.skip{background:#f5f5f5;color:var(--nta-muted);border-color:#ccc;}
+.guide-list{display:flex;flex-direction:column;gap:10px;}
+.gcard{border-radius:3px;padding:12px 14px;border-left:4px solid;}
+.gcard.urgent{background:#fdecea;border-color:var(--nta-red);}
+.gcard.caution{background:#fff8e1;border-color:var(--nta-orange);}
+.gcard.improve{background:#e8eef8;border-color:var(--nta-header);}
+.gcard.strong{background:#e8f8ef;border-color:var(--nta-green);}
+.gcard-top{display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap;}
+.gcard-topic{font-weight:700;font-size:.78rem;color:var(--nta-text);}
+.gpill{font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:2px;text-transform:uppercase;border:1px solid;}
+.gpill.p1{background:#fdecea;color:var(--nta-red);border-color:#ef9a9a;}
+.gpill.p2{background:#fff8e1;color:var(--nta-orange);border-color:#ffb74d;}
+.gpill.p3{background:#e8eef8;color:var(--nta-header);border-color:#b8cce8;}
+.gpill.p4{background:#e8f8ef;color:var(--nta-green);border-color:#7dcca4;}
+.gcard-score{font-size:.68rem;color:var(--nta-muted);margin-left:auto;}
+.gcard-msg{font-size:.8rem;color:var(--nta-text);line-height:1.62;}
+.gcard-action{margin-top:6px;font-size:.77rem;color:var(--nta-header);font-weight:600;}
+.gcard-action::before{content:">> ";}
+.nta-res-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.nta-ra{padding:10px 24px;border-radius:3px;font-family:'Open Sans',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;letter-spacing:.03em;transition:all .13s;border:1px solid;}
+.nta-ra.pri{background:var(--nta-header);color:#fff;border-color:var(--nta-header);}
+.nta-ra.pri:hover{background:#122d5a;}
+.nta-ra.sec{background:#fff;color:var(--nta-text);border-color:#999;}
+.nta-ra.sec:hover{background:#f0f0f0;}
+#solutions{display:none;max-width:900px;width:100%;padding:0 16px 80px;align-self:center;}
+.sol-hd{font-size:1.4rem;font-weight:700;margin-top:22px;margin-bottom:3px;color:var(--nta-header);}
+.sol-by{font-size:.72rem;color:var(--nta-muted);letter-spacing:.1em;display:block;margin-bottom:16px;}
+.sc{background:#fff;border:1px solid var(--nta-border);border-radius:3px;padding:14px 16px;margin-bottom:8px;}
+.sc.c{border-left:4px solid var(--nta-green);}.sc.w{border-left:4px solid var(--nta-red);}.sc.s{border-left:4px solid #bbb;}
+.sqn{font-size:.68rem;color:var(--nta-muted);margin-bottom:5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.sqt{font-size:.88rem;line-height:1.72;margin-bottom:10px;font-weight:500;color:var(--nta-text);}
+.sa{font-size:.75rem;padding:6px 10px;border-radius:2px;margin-bottom:5px;font-weight:600;}
+.sa.your{background:#f5f5f5;color:var(--nta-muted);border:1px solid #ddd;}
+.sa.your.ok{background:#e8f8ef;color:var(--nta-green);border:1px solid #7dcca4;}
+.sa.your.bad{background:#fdecea;color:var(--nta-red);border:1px solid #ef9a9a;}
+.sa.cor{background:#e8f8ef;color:var(--nta-green);border:1px solid #7dcca4;}
+.sexp{font-size:.8rem;color:var(--nta-text);line-height:1.75;margin-top:8px;border-top:1px solid #eee;padding-top:8px;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#f0f2f5;}::-webkit-scrollbar-thumb{background:#c0c8d8;border-radius:2px;}
+@media(max-width:720px){.nta-sidebar{display:none;}.nta-qbody{padding:14px;}.nta-stats-row{grid-template-columns:repeat(2,1fr);}.nta-info-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<div id="register">
+  <div class="nta-reg-header">
+    <div><div class="logo-text">National Testing Agency</div><div class="logo-sub">Joint Entrance Examination (Main)</div></div>
+    <div class="nta-logo-right">JEE MAIN 2026</div>
+  </div>
+  <div class="nta-reg-body">
+    <div class="nta-exam-title">
+      <h1>Physics &mdash; Gravitation</h1>
+      <div class="subtitle">Class 11 &nbsp;|&nbsp; Mechanics &nbsp;|&nbsp; JEE Mains 2026 Pattern &nbsp;|&nbsp; Prepared by Jitu Sir</div>
+    </div>
+    <div class="nta-info-grid">
+      <div class="nta-info-box"><div class="nv">30</div><div class="nl">Questions</div></div>
+      <div class="nta-info-box"><div class="nv">60</div><div class="nl">Minutes</div></div>
+      <div class="nta-info-box"><div class="nv">120</div><div class="nl">Max Marks</div></div>
+      <div class="nta-info-box"><div class="nv">+4 / -1</div><div class="nl">Marking</div></div>
+    </div>
+    <div class="nta-marking-table">
+      <table>
+        <thead><tr><th>Attempt</th><th>Marks</th><th>Remarks</th></tr></thead>
+        <tbody>
+          <tr><td>Correct Answer</td><td><span class="mark-pos">+4</span></td><td>Full marks awarded</td></tr>
+          <tr><td>Wrong Answer</td><td><span class="mark-neg">-1</span></td><td>Negative marking applied</td></tr>
+          <tr><td>Unattempted</td><td><span class="mark-zero">0</span></td><td>No marks deducted</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nta-topics-box">
+      <h3>Topics Covered</h3>
+      <div class="nta-topics-wrap">
+        <span class="nta-topic-chip">Universal Law of Gravitation</span>
+        <span class="nta-topic-chip">Acceleration due to Gravity</span>
+        <span class="nta-topic-chip">Variation of g</span>
+        <span class="nta-topic-chip">Gravitational Potential</span>
+        <span class="nta-topic-chip">Escape Velocity</span>
+        <span class="nta-topic-chip">Orbital Velocity</span>
+        <span class="nta-topic-chip">Satellites</span>
+        <span class="nta-topic-chip">Kepler Laws</span>
+        <span class="nta-topic-chip">Gravitational PE</span>
+        <span class="nta-topic-chip">Binding Energy</span>
+      </div>
+    </div>
+    <div class="nta-reg-card">
+      <h3>Candidate Registration</h3>
+      <div class="nta-field"><label>Full Name</label><input type="text" id="inp-name" placeholder="Enter your full name" autocomplete="off"></div>
+      <div class="nta-field"><label>Batch / Class</label><input type="text" id="inp-batch" placeholder="e.g. JEE 2026 Batch A" autocomplete="off"></div>
+      <div class="reg-err" id="reg-err">Please fill in both Name and Batch to proceed.</div>
+      <button class="nta-start-btn" onclick="beginQuiz()">Proceed to Exam &rsaquo;&rsaquo;</button>
+    </div>
+  </div>
+</div>
+
+<div id="quiz">
+  <div class="nta-topbar">
+    <div class="brand"><div class="b1">Physics &mdash; Gravitation (Class 11)</div><div class="b2">JEE Mains 2026 Pattern &nbsp;|&nbsp; by Jitu Sir</div></div>
+    <div><div class="stu-name" id="tb-name">-</div><div class="stu-batch" id="tb-batch">-</div></div>
+  </div>
+  <div class="nta-toolbar2">
+    <div class="nta-section-tab">PHYSICS &mdash; SECTION A</div>
+    <div class="nta-toolbar2-right">
+      <div class="att-info">Attempted: <span id="tb-done">0</span>/30</div>
+      <div class="nta-timer-box">
+        <span class="nta-timer-label">Time Left:</span>
+        <div class="nta-timer" id="timer">60:00</div>
+      </div>
+    </div>
+  </div>
+  <div class="nta-quiz-body">
+    <div class="nta-qpanel">
+      <div class="nta-qheader">
+        <span class="nta-qnum-badge" id="qnum">Q 1 of 30</span>
+        <span class="nta-qtopic-badge" id="qtopic"></span>
+        <span class="nta-level-badge easy-t" id="qlevel">EASY</span>
+        <span class="nta-marks-info">Marks: <span class="pos">+4</span> | <span class="neg">-1</span></span>
+      </div>
+      <div class="nta-qbody">
+        <div class="nta-qtext" id="qtext"></div>
+        <div class="nta-opts" id="opts"></div>
+      </div>
+      <div class="nta-action-bar">
+        <div class="nta-btn-group">
+          <button class="nta-btn grey" id="prevBtn" onclick="go(cur-1)">&#8592; Previous</button>
+          <button class="nta-btn purple" onclick="clearOpt()">Clear Response</button>
+        </div>
+        <div class="nta-btn-group">
+          <button class="nta-btn blue" id="nextBtn" onclick="go(cur+1)">Save &amp; Next &#8594;</button>
+          <button class="nta-btn red" id="subBtn" style="display:none" onclick="confirmSub()">Submit</button>
+        </div>
+      </div>
+    </div>
+    <div class="nta-sidebar">
+      <div class="nta-sidebar-header">Question Palette</div>
+      <div class="nta-attempts-summary">
+        <div class="nta-att-box"><div class="nta-att-num" id="att-answered" style="color:var(--nta-green)">0</div><div class="nta-att-lbl">Answered</div></div>
+        <div class="nta-att-box"><div class="nta-att-num" id="att-not" style="color:var(--nta-red)">30</div><div class="nta-att-lbl">Not Answered</div></div>
+      </div>
+      <div class="nta-legend">
+        <div class="nta-leg-item"><div class="nta-leg-dot answered">1</div><span>Answered</span></div>
+        <div class="nta-leg-item"><div class="nta-leg-dot notanswered">1</div><span>Not Answered</span></div>
+        <div class="nta-leg-item"><div class="nta-leg-dot notvisited">1</div><span>Not Visited</span></div>
+      </div>
+      <div class="nta-palette-title">Section: PHYSICS</div>
+      <div class="nta-palette" id="palette"></div>
+      <div class="nta-sidebar-footer"><button class="nta-submit-btn" onclick="confirmSub()">Submit Test</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="result">
+  <div class="nta-result-header">
+    <h2>Physics &mdash; Gravitation &nbsp;|&nbsp; Result</h2>
+    <div class="sub">JEE Mains 2026 Pattern &nbsp;|&nbsp; Prepared by Jitu Sir</div>
+  </div>
+  <div class="nta-result-body">
+    <div class="top-section">
+      <div class="nta-scorecard">
+        <div class="nta-score-num" id="fscore">0</div>
+        <div class="nta-score-denom">out of 120</div>
+        <div class="nta-score-pct" id="fpct"></div>
+        <div id="res-student" style="font-size:.75rem;color:#888;margin-top:6px;"></div>
+      </div>
+      <div class="nta-fb-card">
+        <div id="fb-emoji" style="font-size:1.3rem;margin-bottom:6px;"></div>
+        <div class="nta-fb-grade" id="fb-grade"></div>
+        <div class="nta-fb-msg" id="fb-msg"></div>
+      </div>
+    </div>
+    <div class="nta-stats-row">
+      <div class="nta-stat-box"><div class="nta-stat-num" id="rc" style="color:var(--nta-green)">0</div><div class="nta-stat-lbl">Correct</div></div>
+      <div class="nta-stat-box"><div class="nta-stat-num" id="rw" style="color:var(--nta-red)">0</div><div class="nta-stat-lbl">Wrong</div></div>
+      <div class="nta-stat-box"><div class="nta-stat-num" id="rs" style="color:#888">0</div><div class="nta-stat-lbl">Skipped</div></div>
+      <div class="nta-stat-box"><div class="nta-stat-num" id="racc" style="color:var(--nta-header)">0%</div><div class="nta-stat-lbl">Accuracy</div></div>
+    </div>
+    <div class="nta-analytics-wrap">
+      <div class="nta-ana-card">
+        <div class="nta-ana-head">Time Analysis</div>
+        <div class="nta-ana-sub">Your time vs ideal time for each question</div>
+        <div class="nta-ana-body">
+          <div class="time-summary-row" id="time-summary"></div>
+          <div style="overflow-x:auto"><table class="time-table">
+            <thead><tr><th>Q</th><th>Topic</th><th>Level</th><th>Your Time</th><th>Ideal</th><th>Status</th><th>Result</th></tr></thead>
+            <tbody id="time-tbody"></tbody>
+          </table></div>
+          <div class="time-legend">
+            <div class="tleg"><div class="tleg-dot" style="background:var(--nta-green)"></div>On Time</div>
+            <div class="tleg"><div class="tleg-dot" style="background:var(--nta-red)"></div>Too Fast</div>
+            <div class="tleg"><div class="tleg-dot" style="background:var(--nta-orange)"></div>Overtime</div>
+          </div>
+        </div>
+      </div>
+      <div class="nta-ana-card">
+        <div class="nta-ana-head">Topic-wise Performance</div>
+        <div class="nta-ana-sub">Correct / Wrong / Skipped per topic</div>
+        <div class="nta-ana-body"><div class="topic-grid" id="topic-grid"></div></div>
+      </div>
+      <div class="nta-ana-card">
+        <div class="nta-ana-head">Jitu Sir Expert Guidance</div>
+        <div class="nta-ana-sub">Personalised revision plan sorted by priority</div>
+        <div class="nta-ana-body"><div class="guide-list" id="guide-list"></div></div>
+      </div>
+    </div>
+    <div class="nta-res-acts">
+      <button class="nta-ra pri" onclick="showSol()">View Full Solutions</button>
+      <button class="nta-ra sec" onclick="location.reload()">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+
+<div id="solutions">
+  <div class="sol-hd">Solutions and Explanations</div>
+  <span class="sol-by">Prepared by Jitu Sir &mdash; Gravitation &mdash; Class 11 &mdash; JEE Mains 2026</span>
+  <div id="sollist"></div>
+</div>
+
+<script>var Q = [
+{unit:"Universal Gravitation", level:"easy-t", idealTime:60,
+q:"The gravitational force between two masses m1 = m2 = 100 kg separated by r = 1 m is: (G = 6.67x10^-11 N.m2/kg2)",
+opts:{A:"6.67x10^-9 N", B:"6.67x10^-8 N", C:"6.67x10^-7 N", D:"6.67x10^-6 N"},
+ans:"C",
+exp:"F = Gm1m2/r2 = 6.67e-11 x 100 x 100 / 1 = 6.67e-7 N. The force is very small because G is tiny. Gravitational force is the weakest of all fundamental forces. It is always attractive, acts between all masses, and has infinite range. Double the mass of one object doubles the force. Double the distance reduces force by 4."},
+
+{unit:"Acceleration Due to Gravity", level:"easy-t", idealTime:60,
+q:"The acceleration due to gravity at Earth surface is g = GM/R2. If G = 6.67x10^-11, M = 6x10^24 kg, R = 6.4x10^6 m, then g is approximately:",
+opts:{A:"7.8 m/s2", B:"9.8 m/s2", C:"11.2 m/s2", D:"6.4 m/s2"},
+ans:"B",
+exp:"g = GM/R2 = (6.67e-11 x 6e24) / (6.4e6)2 = 4.002e14 / 4.096e13 = 9.77 m/s2 ~ 9.8 m/s2. This derivation shows g depends only on Earth mass and radius, not on the mass of the falling object. This explains why all objects fall with the same acceleration (Galileo experiment)."},
+
+{unit:"Variation of g", level:"mod-t", idealTime:90,
+q:"At a height h = Re above Earth surface, the acceleration due to gravity is: (g = 9.8 m/s2, Re = 6.4x10^6 m)",
+opts:{A:"g/2", B:"g/4", C:"g/8", D:"2g"},
+ans:"B",
+exp:"At height h: g_h = g * (Re/(Re+h))2. At h = Re: g_h = g*(Re/2Re)2 = g*(1/2)2 = g/4 = 2.45 m/s2. General formula: g_h = g/(1+h/Re)2. For small h (h<<Re): g_h = g(1 - 2h/Re) (approximate). The square in denominator means doubling the distance from centre reduces g by factor 4."},
+
+{unit:"Variation of g", level:"mod-t", idealTime:90,
+q:"At a depth d = Re/2 below Earth surface, the value of g is: (assuming uniform density)",
+opts:{A:"g/4", B:"g/2", C:"g/3", D:"g"},
+ans:"B",
+exp:"g_d = g(1 - d/Re). At d = Re/2: g_d = g(1 - 1/2) = g/2 = 4.9 m/s2. Inside Earth, g varies linearly with depth. At centre: g = 0. At surface: g = maximum. Compare with height: g at depth d is greater than g at height d (for same value). Inside Earth: g_d = g*r/Re where r = Re-d is distance from centre."},
+
+{unit:"Orbital Velocity", level:"mod-t", idealTime:90,
+q:"The orbital velocity of a satellite just above Earth surface is: (g = 10 m/s2, Re = 6.4x10^6 m)",
+opts:{A:"5.6 km/s", B:"7.9 km/s", C:"11.2 km/s", D:"3.6 km/s"},
+ans:"B",
+exp:"v0 = sqrt(gRe) = sqrt(10 x 6.4e6) = sqrt(6.4e7) = 8000 m/s = 8.0 km/s ~ 7.9 km/s (using g=9.8: sqrt(9.8 x 6.4e6) = 7919 m/s = 7.9 km/s). For any height r: v0 = sqrt(GM/r) = sqrt(gRe2/r). At surface: v0 = sqrt(gRe). v0 is independent of mass of satellite."},
+
+{unit:"Escape Velocity", level:"mod-t", idealTime:90,
+q:"The escape velocity from Earth surface is: (g = 9.8 m/s2, Re = 6.4x10^6 m)",
+opts:{A:"7.9 km/s", B:"9.8 km/s", C:"11.2 km/s", D:"3.0 km/s"},
+ans:"C",
+exp:"ve = sqrt(2gRe) = sqrt(2 x 9.8 x 6.4e6) = sqrt(1.2544e8) = 11200 m/s = 11.2 km/s. ve = sqrt(2) x v0 = 1.414 x 7.9 = 11.2 km/s. This is the minimum speed to escape gravitational pull. Moon (lower g and R): ve ~ 2.4 km/s. Sun: ve ~ 618 km/s. Escape velocity does NOT depend on direction of launch."},
+
+{unit:"Satellites", level:"mod-t", idealTime:90,
+q:"The time period of a satellite orbiting just above Earth surface is approximately: (Re = 6.4x10^6 m, g = 9.8 m/s2)",
+opts:{A:"60 min", B:"84 min", C:"24 h", D:"90 min"},
+ans:"B",
+exp:"T = 2*pi*Re / v0 = 2*pi*Re / sqrt(gRe) = 2*pi*sqrt(Re/g) = 2*pi*sqrt(6.4e6/9.8) = 2*pi*sqrt(6.53e5) = 2*pi*808 = 5077 s = 84.6 min ~ 84 min. This is the minimum possible orbital period around Earth. Any satellite closer would be inside Earth. International Space Station orbits at ~400 km altitude with T ~ 92 min."},
+
+{unit:"Kepler Laws", level:"mod-t", idealTime:95,
+q:"A satellite at r1 = Re has period T1 = 84 min. A satellite at r2 = 2Re will have period T2 equal to: (Kepler third law)",
+opts:{A:"84 min", B:"119 min", C:"168 min", D:"238 min"},
+ans:"D",
+exp:"Kepler 3rd law: T2 proportional to r3. T2/T1 = (r2/r1)^(3/2) = (2Re/Re)^(3/2) = 2^(3/2) = 2*sqrt(2) = 2.828. T2 = 84 x 2.828 = 237.6 ~ 238 min. General: T = T_surface * (r/Re)^(3/2) where T_surface ~ 84 min. This law applies to ALL objects orbiting the same central body."},
+
+{unit:"Gravitational PE", level:"mod-t", idealTime:90,
+q:"The gravitational potential energy of a 100 kg mass at Earth surface is: (G = 6.67x10^-11, M = 6x10^24 kg, Re = 6.4x10^6 m)",
+opts:{A:"-3.13x10^9 J", B:"-6.25x10^9 J", C:"+6.25x10^9 J", D:"Zero"},
+ans:"B",
+exp:"U = -GMm/R = -(6.67e-11 x 6e24 x 100)/(6.4e6) = -(4.002e16)/(6.4e6) = -6.25e9 J. Negative because gravity is attractive and we take zero PE at infinity. To bring mass from infinity to surface: work done by gravity = +6.25e9 J. Work done against gravity (to remove mass) = +6.25e9 J = binding energy."},
+
+{unit:"Satellites", level:"hard-t", idealTime:120,
+q:"A satellite of mass m = 500 kg orbits at height h = 400 km above Earth. Its binding energy is: (GM = gRe2 = 4.0x10^14 m3/s2, r = Re+400 km = 6.8x10^6 m)",
+opts:{A:"7.35x10^9 J", B:"1.47x10^10 J", C:"2.94x10^10 J", D:"3.68x10^9 J"},
+ans:"B",
+exp:"Binding energy = GMm/(2r) = (4.0e14 x 500)/(2 x 6.8e6) = 2.0e17/1.36e7 = 1.47e10 J. Binding energy is the minimum energy needed to remove the satellite from orbit to infinity. Total energy of satellite = -KE = -GMm/(2r) = -1.47e10 J (negative means bound). KE = GMm/(2r) = 1.47e10 J. PE = -GMm/r = -2.94e10 J."},
+
+{unit:"Satellites", level:"hard-t", idealTime:130,
+q:"The radius of a geostationary (geosynchronous) orbit is approximately: (T = 24 h, GM = 4.0x10^14 m3/s2)",
+opts:{A:"6.4x10^6 m", B:"2.1x10^7 m", C:"4.2x10^7 m", D:"8.4x10^7 m"},
+ans:"C",
+exp:"T2 = 4*pi2*r3/(GM). r3 = GM*T2/(4*pi2) = (4e14 x (24x3600)2)/(4*pi2) = (4e14 x 7.464e9)/39.48 = 2.985e24/39.48 = 7.56e22. r = (7.56e22)^(1/3) = 4.23e7 m ~ 42,300 km. Geostationary satellites appear stationary relative to Earth, must be above equator, and are used for TV, weather, communication. Height ~ 36,000 km above surface."},
+
+{unit:"Variation of g", level:"easy-t", idealTime:60,
+q:"The gravitational field intensity inside a hollow spherical shell at any interior point is:",
+opts:{A:"Maximum at centre", B:"GM/R2 everywhere", C:"Zero everywhere", D:"Decreases from surface to centre"},
+ans:"C",
+exp:"By the shell theorem: a uniform spherical shell exerts NO gravitational force on any object inside it. The field inside = 0. This is because contributions from all parts of the shell cancel exactly. Applications: (1) Inside Earth at depth d, only the mass below contributes. (2) Faraday cage: no electric field inside a hollow conductor (same principle)."},
+
+{unit:"Gravitational PE", level:"hard-t", idealTime:120,
+q:"A body is dropped from height h = Re above Earth surface. Its speed just before hitting the ground is: (g = 10 m/s2, Re = 6.4x10^6 m, use energy conservation)",
+opts:{A:"sqrt(gRe) = 8 km/s", B:"sqrt(2gRe) = 11.2 km/s", C:"sqrt(gRe/2) = 5.6 km/s", D:"sqrt(4gRe/3) ~ 9.2 km/s"},
+ans:"A",
+exp:"Energy conservation: (1/2)mv2 = GMm/Re - GMm/(Re+h) = GMm/Re - GMm/2Re = GMm/(2Re) = mgRe/2. So (1/2)v2 = gRe/2, v = sqrt(gRe) = sqrt(10 x 6.4e6) = 8000 m/s = 8 km/s. Cannot use v2=2gh here because g varies with height. For large h, energy conservation is mandatory. Note: v = v0 (orbital velocity). The escape velocity is sqrt(2)*this."},
+
+{unit:"Orbital Velocity", level:"mod-t", idealTime:95,
+q:"A satellite orbits at radius r. If the orbital radius is increased to 4r, the new orbital velocity compared to original is:",
+opts:{A:"4v0", B:"2v0", C:"v0/2", D:"v0/4"},
+ans:"C",
+exp:"v0 = sqrt(GM/r), so v0 proportional to 1/sqrt(r). At r_new = 4r: v_new = sqrt(GM/4r) = sqrt(GM/r)/2 = v0/2. Orbital velocity DECREASES when orbit radius increases. This seems counterintuitive: to raise orbit, thrust is applied and satellite speeds up briefly, but ends up in larger orbit at lower average speed. v0 proportional to r^(-1/2)."},
+
+{unit:"Kepler Laws", level:"hard-t", idealTime:120,
+q:"Two planets A and B have orbital radii rA = 4rB. The ratio of their orbital periods TA/TB is:",
+opts:{A:"4", B:"8", C:"16", D:"2"},
+ans:"B",
+exp:"Kepler 3rd law: T2 proportional to r3. TA/TB = (rA/rB)^(3/2) = (4)^(3/2) = 4^1 x 4^(1/2) = 4 x 2 = 8. So if radius is 4 times larger, period is 8 times longer. Neptune (r~30 AU) has T = 1 x (30)^(3/2) = 164 years. Mercury (r~0.39 AU) has T = 0.241 years = 88 days."},
+
+{unit:"Variation of g", level:"mod-t", idealTime:95,
+q:"The value of g is slightly less at the equator than at the poles. The main reason is:",
+opts:{A:"Earth is farther from sun at equator",
+      B:"Earth bulges at equator (greater R) and centrifugal effect of rotation",
+      C:"Earth rotates faster at equator",
+      D:"Atmospheric pressure is higher at equator"},
+ans:"B",
+exp:"Two effects reduce g at equator: (1) Earth is oblate spheroid - equatorial radius (6378 km) > polar radius (6357 km). Larger R means smaller g = GM/R2. (2) Centrifugal effect of rotation: g_eff = g - R*omega2*cos2(lambda). At equator (lambda=0): maximum reduction. Difference: g_pole - g_equator ~ 0.05 m/s2. g_pole = 9.832, g_equator = 9.780 m/s2."},
+
+{unit:"Satellites", level:"easy-t", idealTime:60,
+q:"A person of mass 60 kg weighs 588 N on Earth (g = 9.8 m/s2). On the Moon where g_moon = g/6, his weight is:",
+opts:{A:"88 N", B:"98 N", C:"58 N", D:"9.8 N"},
+ans:"B",
+exp:"Weight on Moon = mg_moon = 60 x (9.8/6) = 60 x 1.633 = 98 N. Mass remains 60 kg everywhere. Weight changes with g. On Moon, weight = 1/6 of Earth weight = 588/6 = 98 N. On other planets: g_Mars = 3.7 m/s2 (weight = 222 N), g_Jupiter = 24.8 m/s2 (weight = 1488 N). Astronauts experience weightlessness in orbit not because g=0 but because they are in free fall."},
+
+{unit:"Satellites", level:"hard-t", idealTime:130,
+q:"A satellite in circular orbit has KE = K. Its PE and total energy are:",
+opts:{A:"PE = K, TE = 2K", B:"PE = -2K, TE = K", C:"PE = -2K, TE = -K", D:"PE = 2K, TE = 3K"},
+ans:"C",
+exp:"For circular orbit: KE = GMm/(2r) = K. PE = -GMm/r = -2K. TE = KE + PE = K + (-2K) = -K. Key relations: PE = -2KE, TE = -KE = PE/2. Total energy is always NEGATIVE (bound system). If TE = 0 (parabolic orbit), just barely escapes. If TE > 0 (hyperbolic), escapes. This relation TE = -KE holds for ALL circular orbits (planets, electrons in Bohr model, etc.)."},
+
+{unit:"Gravitational Potential", level:"mod-t", idealTime:95,
+q:"The gravitational potential at Earth surface is V = -GM/Re. If Re = 6.4x10^6 m and GM = 4.0x10^14 m3/s2, then V is:",
+opts:{A:"-3.1x10^7 J/kg", B:"-6.25x10^7 J/kg", C:"+6.25x10^7 J/kg", D:"-1.25x10^8 J/kg"},
+ans:"B",
+exp:"V = -GM/Re = -4.0e14/6.4e6 = -6.25e7 J/kg. Gravitational potential is negative (gravity is attractive, work done by gravity as mass falls from infinity = negative of potential). V = -6.25e7 J/kg means 6.25e7 J of work must be done to move 1 kg from surface to infinity. Note: V and U are different. V = U/m (potential per unit mass)."},
+
+{unit:"Universal Gravitation", level:"hard-t", idealTime:120,
+q:"Masses m1 = m and m2 = 4m are placed at x = 0 and x = d respectively. The point between them where the net gravitational field is zero is at distance x from m1:",
+opts:{A:"x = d/2", B:"x = d/3", C:"x = 2d/3", D:"x = d/4"},
+ans:"B",
+exp:"At point P (distance x from m1, d-x from m2): Gm/x2 = G(4m)/(d-x)2. Cross multiply: (d-x)2 = 4x2. Take square root: d-x = 2x (positive root). 3x = d. x = d/3. The zero-field point is closer to the smaller mass. If m1=m and m2=4m, zero point is at d/3 from m1 and 2d/3 from m2. For equal masses: zero point is at d/2 (midpoint)."},
+
+{unit:"Orbital Velocity", level:"hard-t", idealTime:120,
+q:"A satellite in circular orbit at radius r has orbital speed v0. The minimum extra speed needed to escape from this orbit (not from Earth surface) is:",
+opts:{A:"v0*(sqrt(2)-1)", B:"v0", C:"v0*sqrt(2)", D:"v0*(sqrt(2)+1)"},
+ans:"A",
+exp:"From orbit at radius r: escape speed ve = sqrt(2GM/r) = sqrt(2)*v0. The satellite already has v0. Extra speed needed = ve - v0 = sqrt(2)*v0 - v0 = v0*(sqrt(2)-1) = 0.414*v0. This is much less than escaping from Earth surface because the satellite is already moving at v0. This is why orbit-to-escape requires only 41% more speed."},
+
+{unit:"Kepler Laws", level:"mod-t", idealTime:90,
+q:"Kepler Second Law states that a planet sweeps equal areas in equal times. This is a consequence of conservation of:",
+opts:{A:"Energy", B:"Linear momentum", C:"Angular momentum", D:"Mass"},
+ans:"C",
+exp:"Kepler 2nd law = conservation of angular momentum. L = mvr*sin(theta) = constant (no external torque since gravity acts radially). dA/dt = L/(2m) = constant (area swept per unit time). At perihelion (closest): r is small, v is large. At aphelion (farthest): r is large, v is small. v*r = constant for elliptical orbit. This law applies to ANY central force (not just gravity)."},
+
+{unit:"Variation of g", level:"mod-t", idealTime:90,
+q:"If G (gravitational constant) were to become double its present value, keeping everything else same, the orbital period of Earth around Sun would become:",
+opts:{A:"2 times", B:"sqrt(2) times", C:"1/sqrt(2) times", D:"1/2 times"},
+ans:"C",
+exp:"T = 2*pi*sqrt(r3/GM). If G doubles: T_new = 2*pi*sqrt(r3/2GM) = T_original/sqrt(2). Period decreases by factor sqrt(2). Earth would complete its orbit in 365/sqrt(2) = 258 days. Larger G = stronger gravity = faster orbital speed = shorter period. Note: orbital radius r does not change instantaneously; question assumes same r."},
+
+{unit:"Gravitational PE", level:"hard-t", idealTime:120,
+q:"The work done to take a mass m = 100 kg from Earth surface to infinity is: (GM = 4.0x10^14, Re = 6.4x10^6 m)",
+opts:{A:"3.13x10^9 J", B:"4.25x10^9 J", C:"6.25x10^9 J", D:"12.5x10^9 J"},
+ans:"C",
+exp:"W = -U_surface = +GMm/Re = 4e14 x 100 / 6.4e6 = 4e16/6.4e6 = 6.25e9 J. This equals the binding energy = -TE_at_surface. Note: this is the work done AGAINST gravity, which equals (1/2)*m*ve2 = (1/2)*100*(11200)2 = 50*1.2544e8 = 6.27e9 J. Verified. At infinity PE = 0, so work = 0 - U_surface = +GMm/Re."},
+
+{unit:"Satellites", level:"mod-t", idealTime:95,
+q:"In an elliptical orbit, a satellite has speed vp = 10 km/s at perigee (rp = 7000 km) and speed va at apogee (ra = 14000 km). va is:",
+opts:{A:"10 km/s", B:"7 km/s", C:"5 km/s", D:"20 km/s"},
+ans:"C",
+exp:"Conservation of angular momentum in elliptical orbit: m*vp*rp = m*va*ra. va = vp*rp/ra = 10*7000/14000 = 10*0.5 = 5 km/s. Speed at apogee is half of speed at perigee when ra = 2rp. Kepler 2nd law: satellite moves faster at perigee (closer) and slower at apogee (farther). This is the same principle as conservation of angular momentum."},
+
+{unit:"Escape Velocity", level:"hard-t", idealTime:120,
+q:"Planet A has mass MA = 8M and radius RA = 2R. Planet B has mass MB = M and radius RB = R. The ratio of escape velocities ve_A/ve_B is:",
+opts:{A:"1", B:"2", C:"4", D:"sqrt(2)"},
+ans:"B",
+exp:"ve = sqrt(2GM/R). ve_A/ve_B = sqrt(MA/MB x RB/RA) = sqrt(8M/M x R/2R) = sqrt(8/2) = sqrt(4) = 2. Planet A has twice the escape velocity of Planet B. Even though A is bigger and more massive, the increase in mass (factor 8) outweighs the increase in radius (factor 2). Formula: ve proportional to sqrt(M/R) = sqrt(density)*R."},
+
+{unit:"Variation of g", level:"mod-t", idealTime:90,
+q:"The gravitational field inside a solid uniform sphere at distance r from centre (r < R) is:",
+opts:{A:"GM/r2 (same as outside)", B:"GMr/R3 (increases linearly)", C:"Zero (like hollow sphere)", D:"GM/R2 (same as surface)"},
+ans:"B",
+exp:"Inside solid sphere at r < R: only mass within radius r contributes = M*(r/R)3. g_in = G*M*(r/R)3/r2 = GMr/R3 = g_surface * (r/R). At r=0: g=0. At r=R: g=g_surface. Linear increase from centre to surface. Compare: hollow sphere has g=0 inside. Solid sphere: g_in = g*(r/R). Maximum g is at surface."},
+
+{unit:"Universal Gravitation", level:"mod-t", idealTime:90,
+q:"The gravitational force between Earth and Moon is F. If Earth mass is doubled and Moon-Earth distance is doubled, the new force is:",
+opts:{A:"F/2", B:"F/4", C:"2F", D:"F"},
+ans:"A",
+exp:"F = GM_E * M_Moon / d2. New: M_E_new = 2M_E, d_new = 2d. F_new = G*(2M_E)*M_Moon/(2d)2 = 2G*M_E*M_Moon / 4d2 = F/2. Doubling mass doubles force, but doubling distance reduces by factor 4. Net effect: F/2. Remember: F proportional to m1*m2/r2. Each factor changes independently."},
+
+{unit:"Satellites", level:"hard-t", idealTime:130,
+q:"A satellite is moved from circular orbit at r to 2r. The change in total energy (delta_E = E_final - E_initial) and the change in kinetic energy are:",
+opts:{A:"delta_E = +GMm/4r (increases), delta_KE = -GMm/4r (decreases)",
+      B:"delta_E = -GMm/4r, delta_KE = +GMm/4r",
+      C:"delta_E = +GMm/2r, delta_KE = -GMm/2r",
+      D:"delta_E = GMm/4r, delta_KE = 0"},
+ans:"A",
+exp:"TE = -GMm/(2r). At r: TE1 = -GMm/2r. At 2r: TE2 = -GMm/4r. delta_TE = TE2 - TE1 = -GMm/4r - (-GMm/2r) = +GMm/4r (total energy increases, less negative = more energy added). KE at r: KE1 = GMm/2r. KE at 2r: KE2 = GMm/4r. delta_KE = -GMm/4r (KE decreases). To raise orbit: add energy (positive work), KE decreases, PE increases by 2*delta_TE."},
+
+{unit:"Kepler Laws", level:"mod-t", idealTime:90,
+q:"Kepler First Law states that all planets move in elliptical orbits with the Sun at one focus. A planet is at perihelion (minimum distance) rp and aphelion (maximum distance) ra. The semi-major axis a is:",
+opts:{A:"a = ra - rp", B:"a = (ra + rp)/2", C:"a = ra*rp/(ra+rp)", D:"a = sqrt(ra*rp)"},
+ans:"B",
+exp:"Semi-major axis a = (ra + rp)/2 (average of maximum and minimum distances). For Earth: rp = 1.47e11 m (Jan), ra = 1.52e11 m (July). a = 1.5e11 m = 1 AU. Period depends only on a: T2 = 4*pi2*a3/(GM). The Sun is at ONE focus, the other focus is empty. Eccentricity e = (ra-rp)/(ra+rp). For Earth: e = 0.017 (nearly circular)."},
+];
+var GUIDE = {
+"Universal Gravitation": {
+urgent: "F = Gm1m2/r2. G = 6.67e-11 N.m2/kg2. Force is always attractive. Both masses matter equally (Newton 3rd law). If m1 doubles: F doubles. If r doubles: F/4. If medium changes: only electrostatic force changes (NOT gravitational). G is universal constant - same everywhere.",
+caution: "Universal Gravitation rushed. When multiple variables change: compute each change factor separately then multiply. m1 doubled (x2) and r doubled (/4) gives net F/2. Always rewrite formula with new values explicitly.",
+improve: "Universal Gravitation mostly clear. Revise: weight = mg = GMm/r2 (same formula). g = GM/R2 links gravitational law to surface g.",
+strong: "Universal Gravitation mastered."
+},
+"Acceleration Due to Gravity": {
+urgent: "g = GM/R2 at surface. g proportional to M/R2. Depends on planet properties, NOT mass of object falling. Same g for all objects = Equivalence Principle = basis of General Relativity. g = 9.8 m/s2 on Earth, 1.6 on Moon, 24.8 on Jupiter.",
+caution: "Acceleration due to gravity: do not confuse g (acceleration) with G (universal constant). G is constant everywhere. g varies with location. g = GM/R2 uses M and R of the planet being orbited.",
+improve: "g at surface mostly clear. Revise: surface gravity of other planets using g = GM/R2 and density rho: g = (4/3)*pi*G*rho*R.",
+strong: "Acceleration due to gravity mastered."
+},
+"Variation of g": {
+urgent: "Height: g_h = g*Re2/(Re+h)2 = g/(1+h/Re)2. Approx (h<<Re): g_h = g(1-2h/Re). Depth: g_d = g(1-d/Re) = g*r/Re (linear). At depth = Re/2: g = g/2. At centre: g = 0. Inside hollow sphere: g = 0. Inside solid sphere: g increases linearly from 0 (centre) to g_surface (surface). Equator vs pole: g_eq < g_pole.",
+caution: "Variation of g rushed. Height formula: g halves at h=0.414Re (NOT h=Re). g = g/4 at h=Re. g = g/4 also at depth = 3Re/4. Depth formula is LINEAR, height formula is INVERSE SQUARE. These are very different.",
+improve: "Variation of g mostly clear. Revise: g at height h vs depth d comparison, and rotation effect: g_eff = g - R*omega2*cos2(lambda).",
+strong: "Variation of g mastered."
+},
+"Orbital Velocity": {
+urgent: "v0 = sqrt(GM/r) = sqrt(gRe2/r). At surface: v0 = sqrt(gRe) = 7.9 km/s. v0 independent of satellite mass. v0 decreases with height (v0 proportional to 1/sqrt(r)). Period T = 2*pi*r/v0 = 2*pi*sqrt(r3/GM). To escape from orbit: need extra v = v0*(sqrt(2)-1) = 0.414*v0.",
+caution: "Orbital velocity: v0 decreases as orbit radius increases (larger orbit = slower speed). This seems counterintuitive but comes from v0 = sqrt(GM/r). Do not confuse with launching rockets where you need more energy for higher orbits.",
+improve: "Orbital velocity mostly clear. Revise: orbital velocity at height h = sqrt(gRe2/(Re+h)). Energy to reach orbit = KE + PE change.",
+strong: "Orbital velocity mastered."
+},
+"Escape Velocity": {
+urgent: "ve = sqrt(2GM/R) = sqrt(2gR) = sqrt(2)*v0 = 11.2 km/s (Earth). ve proportional to sqrt(M/R) = sqrt(rho)*R. Direction-independent. From orbit: extra speed = v0*(sqrt(2)-1). Black hole: ve > c, so light cannot escape. Moon: ve = 2.4 km/s (no atmosphere). ve does NOT depend on mass of escaping object.",
+caution: "Escape velocity: ve = sqrt(2)*v0 at same radius. If orbit is at radius r, escape from that orbit requires total speed sqrt(2)*v0 at r, so extra speed = (sqrt(2)-1)*v0. Do not add escape velocity from surface; the satellite is already at height r.",
+improve: "Escape velocity mostly clear. Revise: escape velocity comparison between planets using ve = sqrt(2GM/R). For same density: ve proportional to R.",
+strong: "Escape velocity mastered."
+},
+"Satellites": {
+urgent: "Orbital: v0=sqrt(GM/r), T=2pi*sqrt(r3/GM), KE=GMm/2r, PE=-GMm/r, TE=-GMm/2r. Key: TE=-KE=PE/2. Binding energy = +GMm/2r. Geostationary: T=24h, above equator, r~42300 km. Weightlessness in orbit = free fall state. Moon gravity = g/6. Satellite mass does not affect orbit.",
+caution: "Satellites rushed. Total energy is NEGATIVE for bound orbit. KE is positive, PE is negative, |PE| = 2KE. When orbit radius increases: KE decreases, PE increases by 2x, TE increases (less negative). Energy must be added to raise orbit (positive work done).",
+improve: "Satellites mostly clear. Revise: energy to transfer from one orbit to another, Hohmann transfer orbit, and conditions for satellite to escape.",
+strong: "Satellites mastered."
+},
+"Kepler Laws": {
+urgent: "1st law: elliptical orbit, Sun at one focus. a = (ra+rp)/2. 2nd law: equal areas in equal time = conservation of angular momentum. 3rd law: T2 proportional to a3 (same constant for all planets around Sun). TA/TB = (rA/rB)^(3/2). At perihelion: v_max, r_min. At aphelion: v_min, r_max. v*r = constant (from angular momentum).",
+caution: "Kepler Laws rushed. 3rd law ratio: TA/TB = (rA/rB)^(3/2). If rA = 4rB: ratio = 4^(3/2) = 8, NOT 4. Always raise to power 3/2. 2nd law says dA/dt = L/(2m) = constant. Speed varies: faster at perihelion, slower at aphelion.",
+improve: "Kepler Laws mostly clear. Revise: Kepler laws in terms of specific angular momentum and eccentricity of orbit.",
+strong: "Kepler Laws mastered."
+},
+"Gravitational PE": {
+urgent: "U = -GMm/r (zero at infinity). Always negative for bound systems. To remove mass from surface: W = +GMm/Re = -U_surface. Energy conservation for large heights: use (1/2)mv2 = GMm/Re - GMm/r, NOT mgh. Gravitational potential V = -GM/r (per unit mass). V at surface = -GM/Re ~ -6.25e7 J/kg.",
+caution: "Gravitational PE: for large heights use energy conservation with 1/r formula. Using mgh is only valid for h<<Re. The error from using mgh grows rapidly for h > 0.1Re. For escape velocity derivation: (1/2)mv2 = GMm/Re (all PE converts to KE at infinity).",
+improve: "Gravitational PE mostly clear. Revise: PE of satellite system, work done to change orbit, and relationship between V (potential) and g (field): g = -dV/dr.",
+strong: "Gravitational PE mastered."
+},
+"Gravitational Potential": {
+urgent: "V = -GM/r (J/kg). Always negative. V at surface = -GM/Re. PE = mV. Gravitational field g = -dV/dr = GM/r2. Inside uniform sphere: V = -GM(3Re2-r2)/(2Re3). V is continuous everywhere. g has discontinuity at surface of shell. Escape speed: (1/2)ve2 = -V_surface = GM/Re.",
+caution: "Gravitational Potential: V is potential energy per unit mass (J/kg), not potential energy (J). PE = mV. Potential is a scalar. Field g = -gradient of V. More negative V = deeper in potential well = more bound.",
+improve: "Gravitational potential mostly clear. Revise: equipotential surfaces (spheres centred on Earth), and work done moving mass between equipotentials = m*(V2-V1).",
+strong: "Gravitational potential mastered."
+}
+};
+
+var studentName="", studentBatch="", userAns={}, cur=0, tLeft=3600, tInterval=null;
+var timePerQ = new Array(Q.length).fill(0), qEntryTime = 0;
+var visited = new Array(Q.length).fill(false);
+
+function beginQuiz() {
+  var name = document.getElementById("inp-name").value.trim();
+  var batch = document.getElementById("inp-batch").value.trim();
+  var err = document.getElementById("reg-err");
+  if (!name || !batch) { err.style.display = "block"; return; }
+  err.style.display = "none";
+  studentName = name; studentBatch = batch;
+  document.getElementById("register").style.display = "none";
+  document.getElementById("quiz").style.display = "flex";
+  document.getElementById("tb-name").textContent = studentName;
+  document.getElementById("tb-batch").textContent = studentBatch;
+  buildPalette(); render(0); startTimer(); qEntryTime = Date.now();
+}
+
+function clearOpt() { delete userAns[cur]; render(cur); }
+
+function buildPalette() {
+  var p = document.getElementById("palette"); p.innerHTML = "";
+  for (var i = 0; i < Q.length; i++) {
+    var d = document.createElement("div");
+    d.className = "nta-pdot"; d.textContent = i + 1; d.id = "pd" + i;
+    (function(idx) { d.onclick = function() { go(idx); }; })(i);
+    p.appendChild(d);
+  }
+}
+
+function render(idx) {
+  cur = idx; visited[idx] = true;
+  var q = Q[idx];
+  document.getElementById("qnum").textContent = "Q " + (idx+1) + " of " + Q.length;
+  document.getElementById("qtopic").textContent = q.unit;
+  var lv = document.getElementById("qlevel");
+  lv.className = "nta-level-badge " + q.level;
+  lv.textContent = q.level === "easy-t" ? "EASY" : q.level === "mod-t" ? "MODERATE" : "TOUGH";
+  document.getElementById("qtext").textContent = q.q;
+  var ol = document.getElementById("opts"); ol.innerHTML = "";
+  var labels = ["A","B","C","D"];
+  for (var i = 0; i < labels.length; i++) {
+    var l = labels[i];
+    var b = document.createElement("button");
+    b.className = "nta-opt" + (userAns[idx] === l ? " sel" : "");
+    var lbl = document.createElement("span"); lbl.className = "nta-opt-label"; lbl.textContent = l;
+    var txt = document.createElement("span"); txt.className = "nta-opt-text"; txt.textContent = q.opts[l];
+    b.appendChild(lbl); b.appendChild(txt);
+    (function(opt) { b.onclick = function() { userAns[idx] = opt; render(idx); }; })(l);
+    ol.appendChild(b);
+  }
+  document.getElementById("prevBtn").disabled = (idx === 0);
+  var last = (idx === Q.length - 1);
+  document.getElementById("nextBtn").style.display = last ? "none" : "inline-block";
+  document.getElementById("subBtn").style.display = last ? "inline-block" : "none";
+  updatePalette(); updateDone();
+}
+
+function go(idx) {
+  if (idx < 0 || idx >= Q.length) return;
+  var now = Date.now(); timePerQ[cur] += (now - qEntryTime) / 1000; qEntryTime = now;
+  cur = idx; render(idx);
+}
+
+function updatePalette() {
+  var answered = Object.keys(userAns).length;
+  document.getElementById("att-answered").textContent = answered;
+  document.getElementById("att-not").textContent = Q.length - answered;
+  for (var i = 0; i < Q.length; i++) {
+    var d = document.getElementById("pd" + i);
+    d.className = "nta-pdot";
+    if (userAns[i]) d.classList.add("answered");
+    else if (visited[i]) d.classList.add("visited");
+    if (i === cur) d.classList.add("cur");
+  }
+}
+
+function updateDone() {
+  document.getElementById("tb-done").textContent = Object.keys(userAns).length;
+}
+
+function startTimer() {
+  tInterval = setInterval(function() {
+    tLeft--;
+    var m = Math.floor(tLeft / 60), s = tLeft % 60;
+    var el = document.getElementById("timer");
+    el.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    el.className = "nta-timer";
+    if (tLeft <= 300) el.classList.add("warn");
+    if (tLeft <= 60) { el.classList.remove("warn"); el.classList.add("danger"); }
+    if (tLeft <= 0) { clearInterval(tInterval); submitQuiz(); }
+  }, 1000);
+}
+
+function confirmSub() {
+  var now = Date.now(); timePerQ[cur] += (now - qEntryTime) / 1000;
+  var left = Q.length - Object.keys(userAns).length;
+  if (left > 0 && !confirm(left + " question(s) unattempted. Submit anyway?")) return;
+  submitQuiz();
+}
+
+function fmtT(s) {
+  s = Math.round(s);
+  if (s <= 0) return "--";
+  if (s < 60) return s + "s";
+  return Math.floor(s/60) + "m " + (s%60) + "s";
+}
+
+function submitQuiz() {
+  clearInterval(tInterval);
+  var now = Date.now(); timePerQ[cur] += (now - qEntryTime) / 1000;
+  document.getElementById("quiz").style.display = "none";
+  var c=0, w=0, sk=0, score=0;
+  for (var i = 0; i < Q.length; i++) {
+    if (!userAns[i]) sk++;
+    else if (userAns[i] === Q[i].ans) { c++; score += 4; }
+    else { w++; score -= 1; }
+  }
+  var acc = (c+w) > 0 ? Math.round(c/(c+w)*100) : 0;
+  var fb;
+  if (score >= 100) fb = {emoji:"TROPHY", color:"#007a3d", grade:"JEE Top Rank Material!", msg:"Score: "+score+"/120. Gravitation fully mastered. Jitu Sir is extremely proud!"};
+  else if (score >= 80) fb = {emoji:"TARGET", color:"#1a3a6b", grade:"Excellent - Near Perfect!", msg:"Score: "+score+"/120. Strong command. Fix the small gaps below."};
+  else if (score >= 60) fb = {emoji:"CHART UP", color:"#1a3a6b", grade:"Good - Build Further!", msg:"Score: "+score+"/120. Solid foundation. Revise urgent topics to push above 80."};
+  else if (score >= 40) fb = {emoji:"GEAR", color:"#e65100", grade:"Average - Push Harder!", msg:"Score: "+score+"/120. Gaps identified. Tackle each topic formula systematically."};
+  else if (score >= 0) fb = {emoji:"BULB", color:"#c62828", grade:"Below Average - Restart!", msg:"Score: "+score+"/120. Read through all solutions. Each concept needs 2-3 focused days."};
+  else fb = {emoji:"SHIELD", color:"#c62828", grade:"Negative - Use Skip Rule!", msg:"Score: "+score+"/120. Skip when less than 75% confident. Wrong = -1 mark."};
+  document.getElementById("fscore").textContent = score;
+  document.getElementById("fscore").style.color = fb.color;
+  document.getElementById("fpct").textContent = Math.round(score/120*100) + "%";
+  document.getElementById("fpct").style.color = fb.color;
+  document.getElementById("rc").textContent = c;
+  document.getElementById("rw").textContent = w;
+  document.getElementById("rs").textContent = sk;
+  document.getElementById("racc").textContent = acc + "%";
+  document.getElementById("fb-emoji").textContent = fb.emoji;
+  document.getElementById("fb-grade").textContent = fb.grade;
+  document.getElementById("fb-grade").style.color = fb.color;
+  document.getElementById("fb-msg").textContent = fb.msg;
+  document.getElementById("res-student").textContent = studentName + " - " + studentBatch;
+  buildTimeTable(); buildTopicGrid(); buildGuidance();
+  document.getElementById("result").style.display = "flex";
+}
+
+function buildTimeTable() {
+  var tbody = document.getElementById("time-tbody"); tbody.innerHTML = "";
+  var onT=0, fast=0, slow=0;
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i], spent = Math.round(timePerQ[i]);
+    var ratio = spent > 0 ? (spent / q.idealTime) : 0;
+    var sc = "ok", st = "On Time";
+    if (spent === 0) { sc = ""; st = "--"; }
+    else if (ratio < 0.4) { sc = "fast"; st = "Too Fast"; fast++; }
+    else if (ratio > 1.3) { sc = "slow"; st = "Overtime"; slow++; }
+    else onT++;
+    var res = !userAns[i] ? "s" : (userAns[i] === q.ans ? "c" : "w");
+    var resT = !userAns[i] ? "Skipped" : (userAns[i] === q.ans ? "Correct" : "Wrong");
+    var lvLabel = q.level === "easy-t" ? "EASY" : q.level === "mod-t" ? "MOD" : "HARD";
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td"); td1.innerHTML = "<b>Q"+(i+1)+"</b>";
+    var td2 = document.createElement("td"); td2.textContent = q.unit; td2.style.fontSize = ".72rem";
+    var td3 = document.createElement("td");
+    var sp3 = document.createElement("span"); sp3.className = "nta-level-badge " + q.level; sp3.textContent = lvLabel; sp3.style.cssText = "font-size:.55rem;padding:1px 6px"; td3.appendChild(sp3);
+    var td4 = document.createElement("td"); td4.textContent = spent > 0 ? fmtT(spent) : "--"; td4.style.fontFamily = "monospace"; td4.style.fontSize = ".74rem";
+    var td5 = document.createElement("td"); td5.textContent = fmtT(q.idealTime); td5.style.cssText = "color:#888;font-family:monospace;font-size:.74rem";
+    var td6 = document.createElement("td");
+    if (sc) { var sp6 = document.createElement("span"); sp6.className = "t-status " + sc; sp6.textContent = st; td6.appendChild(sp6); }
+    else { td6.textContent = "--"; td6.style.color = "#888"; }
+    var td7 = document.createElement("td"); var sp7 = document.createElement("span"); sp7.className = "t-ans " + res; sp7.textContent = resT; td7.appendChild(sp7);
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5); tr.appendChild(td6); tr.appendChild(td7);
+    tbody.appendChild(tr);
+  }
+  var timeUsed = 3600 - tLeft;
+  var ts = document.getElementById("time-summary"); ts.innerHTML = "";
+  var tsData = [
+    {v:fmtT(timeUsed), l:"Time Used", c:"#1a3a6b"},
+    {v:onT, l:"On Time", c:"#00a652"},
+    {v:fast, l:"Too Fast", c:"#e83030"},
+    {v:slow, l:"Overtime", c:"#f57c00"},
+    {v:fmtT(Math.round(timeUsed/Q.length)), l:"Avg/Q", c:"#555"}
+  ];
+  for (var i = 0; i < tsData.length; i++) {
+    var d = tsData[i];
+    var card = document.createElement("div"); card.className = "ts-card";
+    card.innerHTML = "<div class='ts-val' style='color:"+d.c+"'>"+d.v+"</div><div class='ts-lbl'>"+d.l+"</div>";
+    ts.appendChild(card);
+  }
+}
+
+function buildTopicGrid() {
+  var map = {};
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    if (!map[q.unit]) map[q.unit] = {t:0, c:0, w:0, s:0};
+    map[q.unit].t++;
+    var r = !userAns[i] ? "s" : (userAns[i] === q.ans ? "c" : "w");
+    map[q.unit][r]++;
+  }
+  var grid = document.getElementById("topic-grid"); grid.innerHTML = "";
+  var units = Object.keys(map);
+  for (var u = 0; u < units.length; u++) {
+    var unit = units[u], d = map[unit];
+    var pC = Math.round(d.c/d.t*100), pW = Math.round(d.w/d.t*100), pS = Math.round(d.s/d.t*100);
+    var badge, bc;
+    if (d.s === d.t) { badge = "Skipped"; bc = "skip"; }
+    else if (d.w === 0 && d.s === 0) { badge = "Strong"; bc = "strong"; }
+    else if (d.w >= d.c) { badge = "Urgent"; bc = "urgent"; }
+    else { badge = "Revise"; bc = "revise"; }
+    var div = document.createElement("div"); div.className = "tcard";
+    div.innerHTML = "<div class='tcard-name'>"+unit+"<br><span class='tcard-qs'>"+d.t+" Qs</span></div>"
+      +"<div class='tcard-bars'>"
+      +"<div class='bar-row'><span class='bar-lbl' style='color:var(--nta-green)'>Correct</span><div class='bar-track'><div class='bar-fill c' style='width:"+pC+"%'></div></div><span>"+d.c+"</span></div>"
+      +"<div class='bar-row'><span class='bar-lbl' style='color:var(--nta-red)'>Wrong</span><div class='bar-track'><div class='bar-fill w' style='width:"+pW+"%'></div></div><span>"+d.w+"</span></div>"
+      +"<div class='bar-row'><span class='bar-lbl' style='color:#bbb'>Skip</span><div class='bar-track'><div class='bar-fill s' style='width:"+pS+"%'></div></div><span>"+d.s+"</span></div>"
+      +"</div><div class='tcard-badge "+bc+"'>"+badge+"</div>";
+    grid.appendChild(div);
+  }
+}
+
+function buildGuidance() {
+  var map = {};
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    if (!map[q.unit]) map[q.unit] = {t:0, c:0, w:0, s:0, fastW:0};
+    map[q.unit].t++;
+    var r = !userAns[i] ? "s" : (userAns[i] === q.ans ? "c" : "w");
+    map[q.unit][r]++;
+    if (r === "w" && timePerQ[i] / q.idealTime < 0.4) map[q.unit].fastW++;
+  }
+  var items = [];
+  var units = Object.keys(map);
+  for (var u = 0; u < units.length; u++) {
+    var unit = units[u], d = map[unit];
+    var p, gtype;
+    if (d.s === d.t) { p = 1; gtype = "urgent"; }
+    else if (d.w > d.c) { p = 1; gtype = "urgent"; }
+    else if (d.fastW > 0) { p = 2; gtype = "caution"; }
+    else if (d.w > 0 || d.s > 0) { p = 3; gtype = "improve"; }
+    else { p = 4; gtype = "strong"; }
+    items.push({unit:unit, d:d, p:p, gtype:gtype});
+  }
+  items.sort(function(a, b) { return a.p - b.p; });
+  var pL = ["","P1 - URGENT","P2 - CAUTION","P3 - REVISE","P4 - STRONG"];
+  var pC = ["","p1","p2","p3","p4"];
+  var gl = document.getElementById("guide-list"); gl.innerHTML = "";
+  for (var i = 0; i < items.length; i++) {
+    var item = items[i];
+    var g = GUIDE[item.unit];
+    if (!g) continue;
+    var action = "";
+    if (item.p === 1) action = "Study " + item.unit + " from scratch. Write all formulas. Do 10 problems. 2 hrs daily for 3 days.";
+    else if (item.p === 2) action = "Re-read wrong solutions. Was it formula recall or calculation?";
+    else if (item.p === 3) action = "Review wrong/skipped in " + item.unit + ". Note the specific step that tripped you.";
+    else action = "Maintain " + item.unit + ". Solve 2 tough problems weekly.";
+    var div = document.createElement("div"); div.className = "gcard " + item.gtype;
+    div.innerHTML = "<div class='gcard-top'><span class='gcard-topic'>"+item.unit+"</span><span class='gpill "+pC[item.p]+"'>"+pL[item.p]+"</span><span class='gcard-score'>"+item.d.c+" correct  "+item.d.w+" wrong  "+item.d.s+" skipped</span></div>"
+      +"<div class='gcard-msg'>"+g[item.gtype]+"</div>"
+      +"<div class='gcard-action'>"+action+"</div>";
+    gl.appendChild(div);
+  }
+}
+
+function showSol() {
+  var sec = document.getElementById("solutions"); sec.style.display = "block";
+  var sl = document.getElementById("sollist"); sl.innerHTML = "";
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i], ua = userAns[i], ok = ua === q.ans, skipped = !ua;
+    var div = document.createElement("div"); div.className = "sc " + (skipped ? "s" : ok ? "c" : "w");
+    var lvLabel = q.level === "easy-t" ? "EASY" : q.level === "mod-t" ? "MODERATE" : "TOUGH";
+    var marks = skipped ? "0 marks" : ok ? "+4 marks" : "-1 mark";
+    var tNote = timePerQ[i] > 0 ? " | " + fmtT(Math.round(timePerQ[i])) + " (ideal: " + fmtT(q.idealTime) + ")" : "";
+    var qnDiv = document.createElement("div"); qnDiv.className = "sqn";
+    qnDiv.innerHTML = "<b>Q"+(i+1)+"</b>"
+      +"<span class='nta-level-badge "+q.level+"' style='font-size:.55rem;padding:1px 6px'>"+lvLabel+"</span>"
+      +"<span style='color:var(--nta-header)'>"+q.unit+"</span>"
+      +"<span>"+tNote+"</span>";
+    var qtDiv = document.createElement("div"); qtDiv.className = "sqt"; qtDiv.textContent = q.q;
+    var yourDiv = document.createElement("div");
+    if (skipped) { yourDiv.className = "sa your"; yourDiv.textContent = "Not attempted - 0 marks"; }
+    else { yourDiv.className = "sa your " + (ok ? "ok" : "bad"); yourDiv.textContent = "Your answer: (" + ua + ") " + q.opts[ua] + "  [" + marks + "]"; }
+    var corDiv = document.createElement("div"); corDiv.className = "sa cor"; corDiv.textContent = "Correct: (" + q.ans + ") " + q.opts[q.ans];
+    var expDiv = document.createElement("div"); expDiv.className = "sexp"; expDiv.textContent = q.exp;
+    div.appendChild(qnDiv); div.appendChild(qtDiv); div.appendChild(yourDiv); div.appendChild(corDiv); div.appendChild(expDiv);
+    sl.appendChild(div);
+  }
+  sec.scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
